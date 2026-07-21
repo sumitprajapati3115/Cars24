@@ -524,7 +524,7 @@ function Navbar() {
               <div className="navbar-right-actions">
                 <Link
                   to={contactItem.to}
-                  className="navbar-btn navbar-btn-outline hidden md:inline-flex"
+                  className="navbar-btn navbar-btn-outline hidden lg:inline-flex"
                   onClick={closeAll}
                 >
                   <contactItem.icon size={12} />
@@ -533,7 +533,7 @@ function Navbar() {
 
                 <Link
                   to="/login"
-                  className="navbar-btn navbar-btn-outline hidden md:inline-flex"
+                  className="navbar-btn navbar-btn-outline hidden lg:inline-flex"
                   onClick={closeAll}
                 >
                   <FaUser size={12} />
@@ -542,7 +542,7 @@ function Navbar() {
 
                 <Link
                   to="/profile"
-                  className="navbar-btn navbar-btn-outline hidden md:inline-flex"
+                  className="navbar-btn navbar-btn-outline hidden lg:inline-flex"
                   onClick={closeAll}
                 >
                   <FaUser size={12} />
@@ -551,7 +551,7 @@ function Navbar() {
 
                 <Link
                   to="/sell-car"
-                  className="navbar-btn navbar-btn-primary hidden md:inline-flex"
+                  className="navbar-btn navbar-btn-primary hidden lg:inline-flex"
                   onClick={closeAll}
                 >
                   <span>Sell Car</span>
@@ -575,7 +575,7 @@ function Navbar() {
             <div
               id="mobile-menu"
               ref={mobileMenuRef}
-              className="lg:hidden mt-2 pt-2 border-t border-slate-100 max-h-[70vh] overflow-y-auto"
+              className="lg:hidden mt-2 pt-2 border-t border-slate-100 max-h-[calc(100vh-100px)] overflow-y-auto"
               role="navigation"
               aria-label="Mobile primary"
             >
@@ -639,6 +639,29 @@ function Navbar() {
                   </div>
                 );
               })}
+              <div className="mt-4 pt-4 border-t border-slate-200 px-3 space-y-3 pb-4">
+                <Link
+                  to="/sell-car"
+                  className="block w-full text-center navbar-btn navbar-btn-primary"
+                  onClick={closeAll}
+                >
+                  Sell Car
+                </Link>
+                <Link
+                  to="/login"
+                  className="block w-full text-center navbar-btn navbar-btn-outline"
+                  onClick={closeAll}
+                >
+                  Login / Register
+                </Link>
+                <Link
+                  to="/contact"
+                  className="block w-full text-center navbar-btn navbar-btn-outline"
+                  onClick={closeAll}
+                >
+                  Contact Us
+                </Link>
+              </div>
             </div>
           )}
         </div>
