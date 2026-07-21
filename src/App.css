@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+body,
+html,
+#root {
+  background: #ffffff;
+  background-color: #ffffff;
+}
+
+main,
+section,
+div[class*="container"],
+div[class*="page"],
+div[class*="hero"] {
+  background: #ffffff;
+}
