@@ -113,6 +113,16 @@ const Footer = () => {
           flex-wrap: nowrap;
         }
 
+        .footer-credit-link {
+          color: #7dd3fc;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+
+        .footer-credit-link:hover {
+          color: #38bdf8;
+        }
+
         .footer-contact-subtitle {
           color: #94a3b8;
           font-size: 0.88rem;
@@ -346,9 +356,19 @@ const Footer = () => {
           {/* Bottom Copyright Section */}
           <div className="footer-bottom mt-12 pt-6 text-center text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p>&copy; {currentYear} Shree Mahadev Motors. All Rights Reserved.</p>
-            <div className="flex gap-6">
-              <Link to="/privacy-policy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-              <Link to="/terms-of-service" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
+            <div className="flex flex-col sm:flex-row items-center gap-3">
+              <div className="flex gap-6">
+                <Link to="/privacy-policy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
+                <Link to="/terms-of-service" className="hover:text-slate-300 transition-colors">Terms of Service</Link>
+              </div>
+              <a
+                href="https://www.pinweb.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-credit-link"
+              >
+                Developed with ❤️ by Pinweb Private Limited
+              </a>
             </div>
           </div>
         </div>
