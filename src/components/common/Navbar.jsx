@@ -17,6 +17,7 @@ import {
   FaBars,
   FaTimes,
   FaUser,
+  FaBolt,
 } from 'react-icons/fa';
 import logo from '../../assets/logos/logo.png';
 
@@ -124,6 +125,12 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const mobileMenuRef = useRef(null);
   const location = useLocation();
+
+  const promoMessages = [
+    'New cars discounts • free inspection • EMI starting from ₹999/day',
+    'Limited offer: upto 20% off on selected premium cars',
+    'Book a test drive today and get instant approval support',
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -234,6 +241,69 @@ function Navbar() {
           overflow: visible;
         }
 
+        .navbar-promo {
+          width: 100%;
+          background: linear-gradient(90deg, #ff6b00 0%, #ff8a2b 18%, #f59e0b 38%, #22c55e 62%, #2563eb 82%, #8b5cf6 100%);
+          background-size: 220% 220%;
+          animation: navbar-promo-shift 8s ease infinite;
+          color: #fff;
+          border-bottom: 1px solid rgba(255,255,255,0.22);
+        }
+
+        .navbar-promo-inner {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0.55rem 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.65rem;
+          overflow: hidden;
+        }
+
+        .navbar-promo-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.26rem 0.7rem;
+          border-radius: 999px;
+          background: rgba(255,255,255,0.2);
+          backdrop-filter: blur(8px);
+          font-size: 0.7rem;
+          font-weight: 800;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          box-shadow: 0 6px 16px rgba(15,23,42,0.12);
+          animation: navbar-promo-pulse 1.8s ease-in-out infinite;
+        }
+
+        .navbar-promo-marquee {
+          flex: 1 1 auto;
+          min-width: 0;
+          overflow: hidden;
+        }
+
+        .navbar-promo-track {
+          display: flex;
+          width: max-content;
+          align-items: center;
+          gap: 2rem;
+          animation: navbar-promo-marquee 16s linear infinite;
+        }
+
+        .navbar-promo-slide {
+          font-size: 0.84rem;
+          font-weight: 700;
+          text-shadow: 0 1px 2px rgba(15,23,42,0.2);
+          white-space: nowrap;
+          padding-right: 0.2rem;
+        }
+
+        @keyframes navbar-promo-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+
         .navbar-wrap {
           max-width: 100%;
           margin: 0 auto;
@@ -315,6 +385,16 @@ function Navbar() {
         @keyframes navbar-logo-gradient {
           0%, 100% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
+        }
+
+        @keyframes navbar-promo-shift {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+
+        @keyframes navbar-promo-pulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.04); }
         }
 
         .navbar-menu {
@@ -541,10 +621,28 @@ function Navbar() {
           .navbar-btn { padding: 0.38rem 0.7rem; font-size: 0.78rem; }
           .navbar-right { gap: 0.25rem; }
           .navbar-mobile-toggle { padding: 0.25rem; }
+          .navbar-promo-inner { padding: 0.5rem 0.65rem; gap: 0.45rem; }
+          .navbar-promo-text { font-size: 0.74rem; white-space: normal; text-align: center; }
         }
       `}</style>
 
       <header className={`navbar-header ${scrolled ? 'navbar-header--shrink' : ''}`}>
+        <div className="navbar-promo">
+          <div className="navbar-promo-inner">
+            <span className="navbar-promo-badge">
+              <FaBolt size={10} /> Live Offers
+            </span>
+            <div className="navbar-promo-marquee">
+              <div className="navbar-promo-track">
+                {promoMessages.concat(promoMessages).map((message, index) => (
+                  <span key={`${message}-${index}`} className="navbar-promo-slide">
+                    {message}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
         <div className="navbar-wrap">
           <div className="navbar-row">
             <Link to="/" className="navbar-logo-section" aria-label="Go to home">
