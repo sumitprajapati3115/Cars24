@@ -30,7 +30,7 @@ const PageHeader = ({ title, subtitle, imageUrl, badge }) => {
   }
 
   return (
-    <div className="relative isolate overflow-hidden bg-transparent py-24 sm:py-32">
+    <div className="relative isolate overflow-hidden bg-transparent py-16 sm:py-20 lg:py-24">
       <img
         src={finalImage}
         alt=""
@@ -38,7 +38,7 @@ const PageHeader = ({ title, subtitle, imageUrl, badge }) => {
       />
       <div className={`absolute inset-0 z-0 ${overlayClass}`} />
       <div
-        className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
+        className="absolute inset-x-0 -top-28 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-56 lg:-top-80"
         aria-hidden="true"
       >
         <div
@@ -52,12 +52,12 @@ const PageHeader = ({ title, subtitle, imageUrl, badge }) => {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           {badge && (
-            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-slate-100 backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-slate-100 backdrop-blur-sm">
               {badge}
             </span>
           )}
-          <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl">{title}</h1>
-          <p className="mt-6 text-lg leading-8 text-gray-300">{subtitle}</p>
+          <h1 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">{title}</h1>
+          <p className="mt-6 text-base leading-7 text-gray-300 sm:text-lg">{subtitle}</p>
         </div>
       </div>
     </div>

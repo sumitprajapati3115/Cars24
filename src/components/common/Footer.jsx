@@ -162,13 +162,28 @@ const Footer = () => {
         .footer-bottom {
           border-top: 1px solid #1e293b; /* slate-800 */
         }
+
+        @media (max-width: 640px) {
+          .footer-container {
+            padding-bottom: 1rem;
+          }
+          .footer-glow {
+            width: 18rem;
+            height: 18rem;
+            opacity: 0.08;
+          }
+          .footer-bottom {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+          }
+        }
       `}</style>
 
       <footer className="footer-container">
         <div className="footer-glow absolute top-0 left-0 w-96 h-96 bg-blue-700" />
         <div className="footer-glow absolute bottom-0 right-0 w-96 h-96 bg-cyan-700" />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
             
             {/* Column 1: Brand & Social */}
@@ -243,7 +258,7 @@ const Footer = () => {
           </div>
 
           {/* Bottom Copyright Section */}
-          <div className="footer-bottom mt-16 pt-8 text-center text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="footer-bottom mt-12 pt-6 text-center text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p>&copy; {currentYear} Shree Mahadev Motors. All Rights Reserved.</p>
             <div className="flex gap-6">
               <Link to="/privacy-policy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>

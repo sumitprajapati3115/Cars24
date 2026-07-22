@@ -150,7 +150,7 @@ const Home = () => {
 
   return (
     <div className="overflow-hidden bg-slate-50">
-      <section className="relative isolate min-h-[100vh] overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-800">
+      <section className="relative isolate min-h-[56vh] sm:min-h-[64vh] lg:min-h-[78vh] overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-cyan-800">
         <div className="absolute inset-0 z-0 overflow-hidden">
           {!heroImageError && (
             <img
@@ -167,15 +167,15 @@ const Home = () => {
           )}
         </div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.25),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(249,115,22,0.25),_transparent_35%)]" />
-        <div className="mx-auto flex min-h-[100vh] w-full max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
-          <div className="relative z-10 space-y-6">
-            <div className="inline-flex items-center rounded-full border border-cyan-300/40 bg-white/10 px-4 py-2 text-sm font-medium text-cyan-100 backdrop-blur">
+        <div className="mx-auto flex min-h-[56vh] sm:min-h-[64vh] w-full max-w-7xl items-center gap-6 px-4 py-12 sm:px-6 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-20">
+          <div className="relative z-10 space-y-5">
+            <div className="inline-flex items-center rounded-full border border-cyan-300/40 bg-white/10 px-4 py-2 text-xs font-medium text-cyan-100 backdrop-blur">
               Premium pre-owned cars • Fast delivery • Zero hassle
             </div>
-            <h1 className="text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl lg:text-6xl">
               Discover your <span className="text-cyan-300">next perfect ride</span>.
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-slate-200">
+            <p className="max-w-xl text-base leading-7 text-slate-200 sm:text-lg">
               From curated cars to instant finance and doorstep delivery, everything feels effortless with Shree Mahadev Motors.
             </p>
 

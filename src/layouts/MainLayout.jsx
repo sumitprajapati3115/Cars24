@@ -385,7 +385,7 @@ const MainLayout = () => {
   return (
     <div className={`min-h-screen text-slate-900 ${!isHomePage && !isPopularBrandsPage ? 'bg-slate-50' : ''}`}>
       <Navbar />
-      <main className={isHomePage || isPopularBrandsPage ? 'pt-20 sm:pt-24' : 'pt-0'}>
+      <main className="pt-[100px] sm:pt-[110px]">
         {!isHomePage && !isPopularBrandsPage && (
           <PageHeader
             title={pageMeta.title}

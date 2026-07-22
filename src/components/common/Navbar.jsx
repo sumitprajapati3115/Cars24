@@ -246,7 +246,7 @@ function Navbar() {
           align-items: center;
           justify-content: space-between;
           gap: 1rem;
-          flex-wrap: nowrap;
+          flex-wrap: wrap;
           min-height: 80px;
           overflow: visible;
         }
@@ -259,6 +259,17 @@ function Navbar() {
           min-width: 170px;
           margin-right: 0.75rem;
           padding: 0.15rem 0 0.15rem 0.75rem;
+        }
+
+        .navbar-right {
+          flex: 0 0 auto;
+          display: flex;
+          align-items: center;
+          gap: 0.45rem;
+          white-space: nowrap;
+          flex-shrink: 0;
+          flex-wrap: wrap;
+          justify-content: flex-end;
         }
 
         .navbar-logo {
@@ -477,16 +488,23 @@ function Navbar() {
         }
 
         @media (max-width: 1024px) {
-          .navbar-menu { display: none; }
+          .navbar-row { flex-wrap: wrap; align-items: center; }
+          .navbar-logo-section { min-width: auto; margin-right: 0; padding-left: 0.5rem; }
+          .navbar-menu { display: none; width: 100%; }
+          .navbar-right { width: 100%; justify-content: space-between; padding: 0 0.5rem; }
           .navbar-mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
           .navbar-logo { height: 3.8rem; }
         }
 
         @media (max-width: 640px) {
-          .navbar-wrap { padding: 0.45rem 0.7rem; }
-          .navbar-row { min-height: 72px; }
-          .navbar-logo { height: 3.4rem; }
-          .navbar-logo-section { padding-left: 0.5rem; min-width: 140px; }
+          .navbar-wrap { padding: 0.35rem 0.65rem; }
+          .navbar-row { min-height: 66px; }
+          .navbar-logo { height: 3rem; }
+          .navbar-logo-section { padding-left: 0.4rem; min-width: 130px; }
+          .navbar-item-btn { padding: 0.3rem 0.42rem; font-size: 0.68rem; }
+          .navbar-btn { padding: 0.38rem 0.7rem; font-size: 0.78rem; }
+          .navbar-right { gap: 0.25rem; }
+          .navbar-mobile-toggle { padding: 0.25rem; }
         }
       `}</style>
 
