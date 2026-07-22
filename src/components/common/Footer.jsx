@@ -94,6 +94,72 @@ const Footer = () => {
           width: 100%;
         }
 
+        .footer-contact-item {
+          display: grid;
+          grid-template-columns: 5.5rem 1fr;
+          align-items: start;
+          gap: 0.35rem 0.8rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .footer-contact-value {
+          color: #e2e8f0;
+          display: inline-flex;
+          gap: 0.35rem;
+          font-size: 0.9rem;
+          line-height: 1.3;
+          min-width: 0;
+          white-space: nowrap;
+          flex-wrap: nowrap;
+        }
+
+        .footer-contact-subtitle {
+          color: #94a3b8;
+          font-size: 0.88rem;
+          line-height: 1.4;
+          margin-bottom: 0.8rem;
+          max-width: 22rem;
+        }
+
+        .footer-contact-label {
+          min-width: 5.5rem;
+          color: #38bdf8;
+          font-size: 0.76rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+        }
+
+        .footer-contact-value {
+          color: #e2e8f0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.2rem;
+          font-size: 0.9rem;
+          line-height: 1.35;
+          min-width: 0;
+        }
+
+        .footer-contact-value span,
+        .footer-contact-value a {
+          display: inline;
+        }
+
+        .footer-contact-value a {
+          color: #7dd3fc;
+          text-decoration: none;
+          transition: color 0.2s ease;
+        }
+
+        .footer-contact-value a:hover {
+          color: #38bdf8;
+        }
+
+        .footer-contact-note {
+          color: #94a3b8;
+          font-size: 0.82rem;
+        }
+
         .social-icon {
           display: inline-flex;
           align-items: center;
@@ -236,24 +302,44 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* Column 4: Newsletter */}
-            <div className="space-y-6">
-              <h4 className="footer-title">Stay Updated</h4>
-              <p className="text-sm">
-                Get the latest deals, new arrivals, and automotive news delivered to your inbox.
+            {/* Column 4: Contact */}
+            <div>
+              <h4 className="footer-title">Direct Contact</h4>
+              <p className="footer-contact-subtitle">
+                Shree Mahadev Motors — reach the owner and sales team directly for buying, selling, and finance support.
               </p>
-              <form className="newsletter-form">
-                <input 
-                  type="email" 
-                  placeholder="Enter your email"
-                  className="newsletter-input"
-                  aria-label="Email for newsletter"
-                />
-                <button type="submit" className="newsletter-button" aria-label="Subscribe to newsletter">
-                  <FaPaperPlane size={14} />
-                </button>
-              </form>
+              <div className="footer-contact-item">
+                <span className="footer-contact-label">Owner</span>
+                <div className="footer-contact-value">
+                  <span>
+                    <a href="tel:+919565501414">9565501414</a> / <a href="tel:+916393086769">6393086769</a>
+                  </span>
+                </div>
+              </div>
+              <div className="footer-contact-item">
+                <span className="footer-contact-label">Sales</span>
+                <div className="footer-contact-value">
+                  <span>
+                    <a href="tel:+919120722010">9120722010</a> / <a href="tel:+919151378286">9151378286</a> / <a href="tel:+916307926907">6307926907</a>
+                  </span>
+                </div>
+              </div>
+              <div className="footer-contact-item">
+                <span className="footer-contact-label">Email</span>
+                <div className="footer-contact-value">
+                  <span><a href="mailto:smahadevmotors@gmail.com">smahadevmotors@gmail.com</a></span>
+                  <span className="footer-contact-note">Replies within 24 hours</span>
+                </div>
+              </div>
+              <div className="footer-contact-item">
+                <span className="footer-contact-label">Location</span>
+                <div className="footer-contact-value">
+                  <span>Yamuna Road, Near Yamuna Bridge</span>
+                  <span>Rajapur, Chitrakoot, UP</span>
+                </div>
+              </div>
             </div>
+
 
           </div>
 

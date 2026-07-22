@@ -252,13 +252,44 @@ function Navbar() {
         }
 
         .navbar-logo-section {
+          position: relative;
           flex: 0 0 auto;
           display: flex;
+          flex-direction: row;
           align-items: center;
           justify-content: flex-start;
-          min-width: 170px;
+          min-width: auto;
           margin-right: 0.75rem;
-          padding: 0.15rem 0 0.15rem 0.75rem;
+          padding: 0.15rem 0 0.15rem 0;
+          gap: 0.5rem;
+        }
+
+        .navbar-logo-content {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          position: relative;
+          gap: 0.1rem;
+        }
+
+        .navbar-brand-text {
+          position: static;
+          transform: none;
+          /* आप इस मान को समायोजित कर सकते हैं ताकि यह लोगो में टेक्स्ट के साथ पूरी तरह से संरेखित हो */
+          margin-left: 3.5rem;
+          font-size: 0.82rem;
+          font-weight: 800;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          line-height: 1;
+          white-space: nowrap;
+          display: inline-block;
+          background: linear-gradient(90deg, #ff6b00, #ffb703, #22c55e, #2563eb, #8b5cf6);
+          background-size: 300% 300%;
+          color: transparent;
+          background-clip: text;
+          -webkit-background-clip: text;
+          animation: navbar-logo-gradient 6s ease infinite;
         }
 
         .navbar-right {
@@ -279,6 +310,11 @@ function Navbar() {
           object-fit: contain;
           display: block;
           flex-shrink: 0;
+        }
+
+        @keyframes navbar-logo-gradient {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
         }
 
         .navbar-menu {
@@ -512,16 +548,19 @@ function Navbar() {
         <div className="navbar-wrap">
           <div className="navbar-row">
             <Link to="/" className="navbar-logo-section" aria-label="Go to home">
-              {!logoError ? (
-                <img
-                  src={logo}
-                  alt="Logo"
-                  className="navbar-logo"
-                  onError={() => setLogoError(true)}
-                />
-              ) : (
-                <div className="navbar-btn navbar-btn-outline">Cars24</div>
-              )}
+              <div className="navbar-logo-content">
+                {!logoError ? (
+                  <img
+                    src={logo}
+                    alt="Logo"
+                    className="navbar-logo"
+                    onError={() => setLogoError(true)}
+                  />
+                ) : (
+                  <div className="navbar-btn navbar-btn-outline">Cars24</div>
+                )}
+                <div className="navbar-brand-text">Shree Mahadev Motors</div>
+              </div>
             </Link>
 
             <nav className="navbar-menu" aria-label="Primary">
@@ -556,15 +595,6 @@ function Navbar() {
                 >
                   <FaUser size={12} />
                   <span>Login</span>
-                </Link>
-
-                <Link
-                  to="/profile"
-                  className="navbar-btn navbar-btn-outline hidden lg:inline-flex"
-                  onClick={closeAll}
-                >
-                  <FaUser size={12} />
-                  <span>My Profile</span>
                 </Link>
 
                 <Link

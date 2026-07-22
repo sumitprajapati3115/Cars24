@@ -1,1 +1,1 @@
-export { INVENTORY, FILTER_DATA } from '../src/components/common/inventory.js';
+export { INVENTORY, FILTER_DATA } from '../src/redux/inventory.js';

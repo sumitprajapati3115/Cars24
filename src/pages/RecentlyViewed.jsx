@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { INVENTORY } from '../../src/components/common/inventory.js';
+import { INVENTORY } from '../redux/inventory.js';
 import { FaRoad, FaGasPump } from 'react-icons/fa';
 
 const RecentlyViewed = () => {

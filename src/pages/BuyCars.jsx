@@ -6,7 +6,7 @@ import {
   FaChevronLeft, FaChevronRight, FaSearch, FaFilter, FaTimes, 
   FaList, FaThLarge, FaStar, FaInfoCircle, FaRegCalendarAlt, FaHistory
 } from 'react-icons/fa';
-import { INVENTORY, FILTER_DATA } from '../../src/components/common/inventory.js';
+import { INVENTORY, FILTER_DATA } from '../redux/inventory.js';
 
 // ==========================================
 // 2. REUSABLE COMPONENTS

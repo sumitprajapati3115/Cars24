@@ -196,34 +196,6 @@ const FaqAccordionItem = ({ item, isOpen, onToggle }) => (
   </div>
 );
 
-const MapPinMarker = ({ pin, active, onHover, onLeave }) => {
-  const c = colorClasses[pin.color];
-  return (
-    <div
-      className="absolute -translate-x-1/2 -translate-y-full cursor-pointer"
-      style={{ top: pin.top, left: pin.left }}
-      onMouseEnter={() => onHover(pin.id)}
-      onMouseLeave={onLeave}
-    >
-      <div className="relative flex flex-col items-center">
-        {active === pin.id && (
-          <div className="mb-2 whitespace-nowrap rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-lg animate-[fadeIn_0.15s_ease-out]">
-            {pin.label}
-            <div className="absolute left-1/2 top-full h-2 w-2 -translate-x-1/2 -translate-y-1 rotate-45 bg-slate-900" />
-          </div>
-        )}
-        <span className={`absolute -bottom-1 h-3 w-3 rounded-full ${c.solid} opacity-40 animate-ping`} />
-        <MapPin
-          size={30}
-          className={`${c.text} drop-shadow-lg transition-transform duration-200 ${active === pin.id ? 'scale-125 -translate-y-1' : ''}`}
-          fill="currentColor"
-          fillOpacity={0.15}
-        />
-      </div>
-    </div>
-  );
-};
-
 /* -------------------------------------------------------------------------- */
 /*  MAIN COMPONENT                                                            */
 /* -------------------------------------------------------------------------- */
@@ -232,7 +204,6 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
-  const [activePin, setActivePin] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const timeoutRef = useRef(null);
 
@@ -457,54 +428,17 @@ const Contact = () => {
 
             {/* ANIMATED PIN MAP */}
             <div className="rounded-[2.5rem] border border-slate-200 bg-white p-2 shadow-sm overflow-hidden relative">
-              <div className="w-full h-72 rounded-[2rem] relative overflow-hidden bg-gradient-to-br from-cyan-50 via-slate-50 to-violet-50">
-                {/* faux topographic grid lines */}
-                <svg className="absolute inset-0 h-full w-full opacity-40" preserveAspectRatio="none">
-                  <defs>
-                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M40 0 L0 0 0 40" fill="none" stroke="#cbd5e1" strokeWidth="1" />
-                    </pattern>
-                  </defs>
-                  <rect width="100%" height="100%" fill="url(#grid)" />
-                </svg>
-
-                {/* faux winding road */}
-                <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 300" preserveAspectRatio="none">
-                  <path
-                    d="M0 220 C 80 200, 120 260, 200 200 S 320 120, 400 140"
-                    stroke="#e2e8f0"
-                    strokeWidth="14"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M0 220 C 80 200, 120 260, 200 200 S 320 120, 400 140"
-                    stroke="#ffffff"
-                    strokeWidth="3"
-                    strokeDasharray="10 10"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                </svg>
-
-                {mapPins.map((pin) => (
-                  <MapPinMarker
-                    key={pin.id}
-                    pin={pin}
-                    active={activePin}
-                    onHover={setActivePin}
-                    onLeave={() => setActivePin(null)}
-                  />
-                ))}
-
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 backdrop-blur px-4 py-2 shadow-sm">
-                  <Navigation size={14} className="text-cyan-600" />
-                  <span className="text-xs font-bold text-slate-700">Rajapur, Chitrakoot, UP</span>
-                </div>
-                <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full bg-slate-900 text-white px-4 py-2 shadow-sm">
-                  <Globe2 size={14} />
-                  <span className="text-xs font-bold">4 locations nearby</span>
-                </div>
+              <div className="w-full h-96 rounded-[2rem] overflow-hidden">
+                <iframe
+                  src="https://maps.google.com/maps?q=Shree%20Mahadev%20Motors%20Rajapur%20Chitrakoot&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Shree Mahadev Motors Location"
+                ></iframe>
               </div>
             </div>
 

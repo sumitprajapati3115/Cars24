@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { INVENTORY } from '../../src/components/common/inventory.js';
+import { INVENTORY } from '../redux/inventory.js';
 
 const CarDetails = () => {
   const { carId } = useParams();
